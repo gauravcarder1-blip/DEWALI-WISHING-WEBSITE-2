@@ -1,0 +1,230 @@
+here<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali Wishes</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000; /* Black background for contrast */
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            text-align: center;
+            position: relative;
+        }
+        header {
+            padding: 50px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 0 0 30px #ffd700, 0 0 60px #ff4500; /* Brighter glow */
+        }
+        .lights {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .light {
+            position: absolute;
+            width: 25px; /* Slightly larger for brightness */
+            height: 25px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: flicker 1.5s infinite;
+            box-shadow: 0 0 20px #ffd700; /* Added glow */
+        }
+        .light:nth-child(1) { top: 10%; left: 10%; }
+        .light:nth-child(2) { top: 20%; left: 80%; }
+        .light:nth-child(3) { top: 50%; left: 20%; }
+        .light:nth-child(4) { top: 70%; left: 90%; }
+        .light:nth-child(5) { top: 90%; left: 50%; }
+        @keyframes flicker {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.3); }
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 30px #ffd700; }
+            to { box-shadow: 0 0 60px #ffd700, 0 0 90px #ff4500; }
+        }
+        main {
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .wishes {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5); /* Bright shadow */
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        .personal-wish {
+            font-size: 1.5em;
+            font-style: italic;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ffd700;
+        }
+        button {
+            background: linear-gradient(45deg, #ffd700, #ff4500);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 10px #ffd700;
+        }
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #ffd700;
+        }
+        footer {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            margin-top: 40px;
+            border-top: 1px solid #ffd700;
+        }
+        .floating-lamp {
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            width: 120px; /* Larger for prominence */
+            height: 120px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NSIgZmlsbD0iI2ZmZDcwMCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNDAiIHI9IjQwIiBmaWxsPSIjZmZlNGU2Ii8+PC9zdmc+') no-repeat center;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 0 30px #ffd700;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+        /* Firecracker Canvas - Enhanced for Full Display */
+        #firecracker-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="firecracker-canvas"></canvas>
+    <div class="lights">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+    </div>
+    <div class="floating-lamp"></div>
+    <header>
+        <h1>Happy Diwali!</h1>
+        <p>May the festival of lights illuminate your life with joy, prosperity, and happiness.</p>
+    </header>
+    <main>
+        <div class="wishes">
+            <h2>Warm Diwali Wishes</h2>
+            <p>Wishing you a Diwali filled with the warmth of family, the sparkle of lights, and the sweetness of treats. May this festival bring you peace, prosperity, and endless happiness!</p>
+            <div class="personal-wish">
+                <strong>From GAURAV SINGH TOMAR:</strong> "On this auspicious Diwali, I wish you and your loved ones a year ahead filled with success, health, and joy. Let's celebrate the victory of light over darkness together!"
+            </div>
+        </div>
+        <button onclick="alert('Share the joy!')">Share Wishes</button>
+    </main>
+    <footer>
+        <p>&copy; 2023 Diwali Wishes. Designed with love for the festival of lights.</p>
+    </footer>
+
+    <script>
+        // Enhanced Firecracker Simulation for Full Display
+        const canvas = document.getElementById('firecracker-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const colors = ['#ffd700', '#ff4500', '#ff6347', '#ffa500', '#ffff00', '#00ff00', '#00ffff']; // More vibrant colors
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 15; // Faster spread
+                this.vy = (Math.random() - 0.5) * 15;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.size = Math.random() * 8 + 3; // Larger particles
+                this.life = 120; // Longer life for visibility
+                this.trail = []; // For trail effect
+            }
+            update() {
+                this.trail.push({x: this.x, y: this.y});
+                if (this.trail.length > 10) this.trail.shift();
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.15; // Gravity
+                this.life--;
+                this.size *= 0.98; // Shrink over time
+            }
+            draw() {
+                // Draw trail
+                for (let i = 0; i < this.trail.length; i++) {
+                    ctx.beginPath();
+                    ctx.arc(this.trail[i].x, this.trail[i].y, this.size * (i / this.trail.length), 0, Math.PI * 2);
+                    ctx.fillStyle = this.color.replace(')', ', 0.5)').replace('rgb', 'rgba'); // Fade trail
+                    ctx.fill();
+                }
+                // Draw particle
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function createFirecracker() {
+            const x = Math.random() * canvas.width;
+            const y = canvas.height * 0.8; // Start from lower screen for full display
+            for (let i = 0; i < 50; i++) { // More particles per burst
+                particles.push(new Particle(x, y));
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        // Trigger firecrackers more frequently for full display
+        setInterval(createFirecracker, 1000); // Every 1 second
+        animate();
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
